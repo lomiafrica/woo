@@ -247,7 +247,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	 * @return bool
 	 */
 	protected function currency_is_supported() {
-		$allowed = apply_filters( 'woocommerce_lomi_supported_currencies', array( 'XOF', 'USD', 'EUR' ) );
+		$allowed = apply_filters( 'woocommerce_lomi_supported_currencies', array( 'XOF', 'USD', 'EUR', 'GBP', 'CAD', 'XAF', 'GHS', 'KES', 'MAD', 'ZAR' ) );
 
 		return in_array( get_woocommerce_currency(), $allowed, true );
 	}
@@ -375,7 +375,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 
 			$this->msg = sprintf(
 				/* translators: %s: settings URL */
-				__( 'lomi. supports XOF, USD, and EUR only. Set your store currency <a href="%s">here</a>.', 'woo-lomi' ),
+				__( 'lomi. supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Set your store currency <a href="%s">here</a>.', 'woo-lomi' ),
 				admin_url( 'admin.php?page=wc-settings&tab=general' )
 			);
 
@@ -1080,7 +1080,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Fractional digits for this currency (0 for XOF, 2 for USD/EUR).
+	 * Fractional digits for this currency (0 for XOF and XAF, 2 for the others).
 	 *
 	 * @param string $currency Currency code.
 	 * @return int
@@ -1089,8 +1089,15 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 		$currency = strtoupper( $currency );
 		$decimals = array(
 			'XOF' => 0,
+			'XAF' => 0,
 			'USD' => 2,
 			'EUR' => 2,
+			'GBP' => 2,
+			'CAD' => 2,
+			'GHS' => 2,
+			'KES' => 2,
+			'MAD' => 2,
+			'ZAR' => 2,
 		);
 
 		return (int) apply_filters(
@@ -1467,7 +1474,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			'status'  => $this->is_valid_for_use() ? 'ok' : 'error',
 			'message' => $this->is_valid_for_use()
 				? strtoupper( get_woocommerce_currency() )
-				: __( 'Must be XOF, USD, or EUR.', 'woo-lomi' ),
+				: __( 'Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR.', 'woo-lomi' ),
 		);
 
 		$checks['webhook_secret'] = array(

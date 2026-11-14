@@ -160,8 +160,8 @@
       "lomi. returned an error (%1$d): %2$s.%3$s See the WooCommerce setup guide on docs.lomi.africa.": [
         "lomi. returned an error (%1$d): %2$s.%3$s See the WooCommerce setup guide on docs.lomi.africa."
       ],
-      "lomi. supports XOF, USD, and EUR only. Set your store currency <a href=\"%s\">here</a>.": [
-        "lomi. prend uniquement en charge XOF, USD et EUR. Definissez la devise de votre boutique <a href=\"%s\">ici</a>."
+      "lomi. supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Set your store currency <a href=\"%s\">here</a>.": [
+        "lomi. prend en charge XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD et ZAR. Definissez la devise de votre boutique <a href=\"%s\">ici</a>."
       ],
       "lomi. test mode enabled": ["Mode test lomi. active"],
       "lomi. test mode is active.": ["lomi. test mode is active."],
@@ -222,7 +222,7 @@
       "Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list).": [
         "Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list)."
       ],
-      "Must be XOF, USD, or EUR.": ["Must be XOF, USD, or EUR."],
+      "Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR.": ["Doit etre XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD ou ZAR."],
       "Next step:": ["Next step:"],
       "No response body.": ["Aucun corps de reponse."],
       "Not detected — use HTTPS in production.": [

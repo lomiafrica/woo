@@ -364,9 +364,9 @@ msgstr ""
 
 #: includes/class-wc-gateway-lomi.php:378
 msgid ""
-"lomi. supports XOF, USD, and EUR only. Set your store currency <a href=\"%s\">here</a>."
+"lomi. supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Set your store currency <a href=\"%s\">here</a>."
 msgstr ""
-"lomi. prend uniquement en charge XOF, USD et EUR. Definissez la devise de votre boutique <a href=\"%s\">ici</a>."
+"lomi. prend en charge XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD et ZAR. Definissez la devise de votre boutique <a href=\"%s\">ici</a>."
 
 #: woo-lomi.php:521
 msgid "lomi. test mode enabled"
@@ -470,8 +470,8 @@ msgstr ""
 "Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list)."
 
 #: includes/class-wc-gateway-lomi.php:1474
-msgid "Must be XOF, USD, or EUR."
-msgstr "Must be XOF, USD, or EUR."
+msgid "Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR."
+msgstr "Doit etre XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD ou ZAR."
 
 #: includes/class-wc-gateway-lomi.php:532
 msgid "Next step:"

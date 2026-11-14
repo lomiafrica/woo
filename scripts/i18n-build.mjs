@@ -133,8 +133,8 @@ const translations = {
     "Paiement lomi. reussi (session de paiement: %s)",
   "lomi. requires WooCommerce to be installed and active. Click %s to install WooCommerce.":
     "lomi. necessite que WooCommerce soit installe et actif. Cliquez sur %s pour installer WooCommerce.",
-  'lomi. supports XOF, USD, and EUR only. Set your store currency <a href="%s">here</a>.':
-    'lomi. prend uniquement en charge XOF, USD et EUR. Definissez la devise de votre boutique <a href="%s">ici</a>.',
+  'lomi. supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Set your store currency <a href="%s">here</a>.':
+    'lomi. prend en charge XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD et ZAR. Definissez la devise de votre boutique <a href="%s">ici</a>.',
   "lomi. test mode enabled": "Mode test lomi. active",
   "lomi. test mode is currently enabled. Remember to disable it when you want to start accepting live payments on your site.":
     "Le mode test lomi. est actuellement active. Pensez a le desactiver lorsque vous voulez accepter des paiements reels sur votre site.",

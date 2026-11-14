@@ -347,7 +347,7 @@ msgstr ""
 
 #: includes/class-wc-gateway-lomi.php:378
 msgid ""
-"lomi. supports XOF, USD, and EUR only. Set your store currency <a href=\"%s\">here</a>."
+"lomi. supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Set your store currency <a href=\"%s\">here</a>."
 msgstr ""
 
 #: woo-lomi.php:521
@@ -442,7 +442,7 @@ msgid ""
 msgstr ""
 
 #: includes/class-wc-gateway-lomi.php:1474
-msgid "Must be XOF, USD, or EUR."
+msgid "Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR."
 msgstr ""
 
 #: includes/class-wc-gateway-lomi.php:532

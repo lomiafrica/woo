@@ -1,12 +1,12 @@
 # lomi. for WooCommerce
 
-Accept WooCommerce payments with lomi. hosted checkout in XOF, USD, and EUR. Merchant revenue is credited in XOF.
+Accept WooCommerce payments with lomi. hosted checkout in XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR. Merchant revenue is credited in XOF.
 
 ## Overview
 
 lomi. for WooCommerce connects your WooCommerce store to lomi. hosted checkout.
 
-The plugin lets merchants accept customer payments in XOF, USD, and EUR while merchant revenue is credited in XOF. Customers are sent to a secure lomi. checkout session to complete payment, and WooCommerce order status is updated when the payment is confirmed.
+The plugin lets merchants accept customer payments in XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR while merchant revenue is credited in XOF. Customers are sent to a secure lomi. checkout session to complete payment, and WooCommerce order status is updated when the payment is confirmed.
 
 ## Current Payment Model
 
@@ -21,7 +21,7 @@ The plugin lets merchants accept customer payments in XOF, USD, and EUR while me
 
 ## Important Notes
 
-- This plugin does not support stores configured with currencies outside XOF, USD, and EUR unless the supported-currency filter is customized.
+- This plugin does not support stores configured with currencies outside XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR unless the supported-currency filter is customized.
 - Refunds from WooCommerce require `_lomi_transaction_id` on the order (set after payment). Otherwise process refunds from the lomi. dashboard.
 - Saved cards and automatic subscription renewals are not charged in WooCommerce, recurring billing is handled by the lomi. subscription engine.
 - WooCommerce Subscriptions can manage subscription products; link each subscription product to a lomi recurring price in the product editor.
@@ -116,7 +116,7 @@ From GitHub Releases: `https://github.com/lomiafrica/lomi./releases/latest/downl
 
 ### Which currencies does this plugin support?
 
-The plugin supports XOF, USD, and EUR by default.
+The plugin supports XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR by default.
 
 ### What currency is merchant revenue credited in?
 
@@ -155,6 +155,6 @@ Enable test mode, enter your test API credentials and test webhook signing secre
 
 ### 1.001.1
 
-- Hosted checkout integration for XOF, USD, and EUR
+- Hosted checkout integration for XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, and ZAR
 - Webhook-based order confirmation
 - WooCommerce Blocks checkout support
