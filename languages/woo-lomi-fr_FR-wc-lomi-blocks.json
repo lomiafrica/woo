@@ -222,7 +222,9 @@
       "Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list).": [
         "Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list)."
       ],
-      "Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR.": ["Doit etre XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD ou ZAR."],
+      "Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR.": [
+        "Doit etre XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD ou ZAR."
+      ],
       "Next step:": ["Next step:"],
       "No response body.": ["Aucun corps de reponse."],
       "Not detected — use HTTPS in production.": [
