@@ -247,7 +247,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	 * @return bool
 	 */
 	protected function currency_is_supported() {
-		$allowed = apply_filters( 'woocommerce_lomi_supported_currencies', array( 'XOF', 'USD', 'EUR', 'GBP', 'CAD', 'XAF', 'GHS', 'KES', 'MAD', 'ZAR' ) );
+		$allowed = apply_filters( 'woocommerce_lomi_supported_currencies', array( 'XOF', 'USD', 'EUR', 'GBP', 'CAD', 'XAF', 'GHS', 'KES', 'MAD', 'ZAR', 'NGN', 'BWP', 'GMD', 'LSL', 'MGA', 'MWK', 'NAD', 'RWF', 'ZMW' ) );
 
 		return in_array( get_woocommerce_currency(), $allowed, true );
 	}
