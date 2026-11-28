@@ -274,13 +274,14 @@ function walk(entry) {
 }
 
 function unescapeString(value) {
+  // Unescape backslashes last so escaped sequences are not double-unescaped.
   return value
     .replace(/\\'/g, "'")
     .replace(/\\"/g, '"')
-    .replace(/\\\\/g, "\\")
     .replace(/\\n/g, "\n")
     .replace(/\\r/g, "\r")
-    .replace(/\\t/g, "\t");
+    .replace(/\\t/g, "\t")
+    .replace(/\\\\/g, "\\");
 }
 
 function poEscape(value) {
