@@ -55,14 +55,13 @@
   const c = (0, r.__)("lomi.", "woo-lomi"),
     l = (0, r.__)("Pay with", "woo-lomi"),
     d = (0, r.__)("Pay with lomi.", "woo-lomi"),
-    m = (0, r.__)("Secure hosted checkout on lomi.", "woo-lomi"),
     _ = (e) =>
       !!isStringValue(e) &&
       (e.includes("apple-pay") || e.includes("google-pay")),
     w = ({ brandingImageUrl: e, paymentIconUrls: i }) =>
-      (0, n().jsxs)("div", {
+      (0, n().jsx)("div", {
         className: "wc-lomi-checkout-branding",
-        children: [
+        children:
           (0, n().jsxs)("div", {
             className: "wc-lomi-checkout-branding__main",
             children: [
@@ -111,17 +110,6 @@
                 }),
             ],
           }),
-          (0, n().jsxs)("p", {
-            className: "wc-lomi-checkout-branding__hint",
-            children: [
-              (0, n().jsx)("span", {
-                className: "wc-lomi-checkout-branding__hint-icon",
-                "aria-hidden": "true",
-              }),
-              m,
-            ],
-          }),
-        ],
       }),
     g = ({ brandingImageUrl: e, paymentIconUrls: i }) =>
       (0, n().jsx)(w, { brandingImageUrl: e, paymentIconUrls: i }),

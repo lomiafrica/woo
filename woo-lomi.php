@@ -245,10 +245,6 @@ function wc_lomi_get_checkout_branding_html() {
 			</div>
 			<?php endif; ?>
 		</div>
-		<p class="wc-lomi-checkout-branding__hint">
-			<span class="wc-lomi-checkout-branding__hint-icon" aria-hidden="true"></span>
-			<?php esc_html_e( 'Secure hosted checkout on lomi.', 'woo-lomi' ); ?>
-		</p>
 	</div>
 	<?php
 	return (string) ob_get_clean();

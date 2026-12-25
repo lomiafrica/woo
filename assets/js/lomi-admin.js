@@ -62,14 +62,24 @@ jQuery(function ($) {
 
     hideAdvancedFields: function () {
       $(".wc-lomi-advanced-field").each(function () {
-        wc_lomi_admin.fieldRow($(this)).hide();
+        var $field = $(this);
+        if ($field.is("h3")) {
+          $field.hide();
+          return;
+        }
+        wc_lomi_admin.fieldRow($field).hide();
       });
       $(".wc-lomi-advanced-field-row").hide();
     },
 
     showAdvancedFields: function () {
       $(".wc-lomi-advanced-field").each(function () {
-        wc_lomi_admin.fieldRow($(this)).show();
+        var $field = $(this);
+        if ($field.is("h3")) {
+          $field.show();
+          return;
+        }
+        wc_lomi_admin.fieldRow($field).show();
       });
       $(".wc-lomi-advanced-field-row").show();
     },
@@ -119,7 +129,7 @@ jQuery(function ($) {
           .css("color", "#b32d2e")
           .text(
             params.copy_failed ||
-              "Could not copy — select the URL and press Ctrl+C (or Cmd+C).",
+              "Could not copy. Select the URL and copy it manually.",
           )
           .show();
       };

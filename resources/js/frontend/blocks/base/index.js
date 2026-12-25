@@ -10,8 +10,6 @@ const payWithLabel = __("Pay with", "woo-lomi");
 
 const payWithImageAlt = __("Pay with lomi.", "woo-lomi");
 
-const hostedCheckoutHint = __("Secure hosted checkout on lomi.", "woo-lomi");
-
 const brandName = "lomi.";
 
 export const ariaLabel = ({ title }) => {
@@ -75,13 +73,6 @@ const CheckoutBranding = ({ brandingImageUrl, paymentIconUrls }) => {
           </div>
         )}
       </div>
-      <p className="wc-lomi-checkout-branding__hint">
-        <span
-          className="wc-lomi-checkout-branding__hint-icon"
-          aria-hidden="true"
-        />
-        {hostedCheckoutHint}
-      </p>
     </div>
   );
 };
