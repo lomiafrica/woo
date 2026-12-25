@@ -59,13 +59,13 @@ class WC_Gateway_Lomi_Product_Admin {
 			array(
 				'id'          => '_lomi_product_id',
 				'label'       => __( 'lomi product ID (optional)', 'woo-lomi' ),
-				'description' => __( 'UUID of the lomi. catalog product. Optional if the price ID is set — lomi. can derive the product from the price.', 'woo-lomi' ),
+				'description' => __( 'UUID of the lomi. catalog product. Optional if the price ID is set, because lomi. can derive the product from the price.', 'woo-lomi' ),
 				'desc_tip'    => true,
 				'value'       => get_post_meta( $post->ID, '_lomi_product_id', true ),
 			)
 		);
 		echo '<p class="form-field">';
-		echo '<a href="https://dashboard.lomi.africa" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open lomi. dashboard to copy price IDs from your catalog.', 'woo-lomi' ) . '</a>';
+		echo '<a href="https://dashboard.lomi.africa" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open lomi. dashboard', 'woo-lomi' ) . '</a>';
 		echo '</p>';
 		echo '</div>';
 	}
@@ -87,7 +87,6 @@ class WC_Gateway_Lomi_Product_Admin {
 				'value'         => get_post_meta( $variation_id, '_lomi_price_id', true ),
 				'label'         => __( 'lomi price ID', 'woo-lomi' ),
 				'wrapper_class' => 'form-row form-row-full',
-				'description'   => __( 'Recurring lomi. price UUID for this variation.', 'woo-lomi' ),
 			)
 		);
 		woocommerce_wp_text_input(
@@ -142,7 +141,11 @@ class WC_Gateway_Lomi_Product_Admin {
 	 * @return array
 	 */
 	public static function add_product_list_column( $columns ) {
-		$columns['lomi_linked'] = __( 'lomi linked', 'woo-lomi' );
+		if ( ! class_exists( 'WC_Subscriptions_Order' ) ) {
+			return $columns;
+		}
+
+		$columns['lomi_linked'] = __( 'lomi. price', 'woo-lomi' );
 		return $columns;
 	}
 
@@ -165,7 +168,7 @@ class WC_Gateway_Lomi_Product_Admin {
 
 		$price_id = self::get_product_lomi_price_id( $product );
 		if ( $price_id ) {
-			echo '<span style="color:#007017;">' . esc_html__( 'Linked', 'woo-lomi' ) . '</span>';
+			echo '&mdash;';
 			return;
 		}
 

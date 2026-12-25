@@ -152,7 +152,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	public function __construct() {
 		$this->id                 = 'lomi';
 		$this->method_title       = __( 'lomi.', 'woo-lomi' );
-		$this->method_description = sprintf( __( 'Accept payments with lomi. Secure hosted checkout. <a href="%1$s" target="_blank">Create an account</a> and <a href="%2$s" target="_blank">get your API keys</a>.', 'woo-lomi' ), 'https://lomi.africa', 'https://dashboard.lomi.africa/#/settings/developers?tab=access-tokens' );
+		$this->method_description = '';
 		$this->has_fields         = false;
 		$this->icon               = wc_lomi_get_compact_icon_url();
 
@@ -458,7 +458,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 		}
 
 		if ( $this->testmode ) {
-			echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'lomi. test mode is active.', 'woo-lomi' ) . '</strong> ' . sprintf(
+			echo '<div class="notice notice-info"><p>' . sprintf(
 				/* translators: %s: settings URL */
 				esc_html__( 'Sandbox API keys are in use. Disable test mode %swhen you go live%s.', 'woo-lomi' ),
 				'<a href="' . esc_url( $settings_url ) . '">',
@@ -498,8 +498,6 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 
 		?>
 
-		?>
-
 		<h2><?php echo esc_html( $this->get_method_title() ); ?>
 		<?php
 		if ( function_exists( 'wc_back_link' ) ) {
@@ -524,32 +522,12 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			echo esc_html__( 'Show advanced settings', 'woo-lomi' );
 			echo '</button></p>';
 
-			if ( $this->is_test_mode() && 'yes' === $this->get_option( 'enabled' ) && $this->get_active_secret_key() ) {
-				$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
-				if ( $shop_url ) {
-					printf(
-						'<p class="description"><strong>%1$s</strong> %2$s</p>',
-						esc_html__( 'Next step:', 'woo-lomi' ),
-						wp_kses_post(
-							sprintf(
-								/* translators: %s: store URL */
-								__( 'Place a <a href="%s" target="_blank" rel="noopener noreferrer">test order</a> on your store while test mode is on.', 'woo-lomi' ),
-								esc_url( $shop_url )
-							)
-						)
-					);
-				}
-			}
-
-			echo '<p class="description">';
+			echo '<p class="description" style="display:flex;gap:16px;">';
 			printf(
-				wp_kses_post( __( 'Setup guide: <a href="%1$s" target="_blank" rel="noopener noreferrer">WooCommerce docs</a>. Payouts and balance stay in the <a href="%2$s" target="_blank" rel="noopener noreferrer">lomi. dashboard</a>.', 'woo-lomi' ) ),
+				wp_kses_post( __( '<a href="%1$s" target="_blank" rel="noopener noreferrer">Setup guide</a><a href="%2$s" target="_blank" rel="noopener noreferrer">lomi. dashboard</a>', 'woo-lomi' ) ),
 				'https://docs.lomi.africa/docs/build/ecommerce-extensions/woocommerce',
 				'https://dashboard.lomi.africa'
 			);
-			echo '</p>';
-			echo '<p class="description wc-lomi-advanced-field-row">';
-			echo esc_html__( 'WooCommerce Subscriptions: map each subscription product to a lomi recurring price in the product editor. Recurring billing is handled by lomi.; WooCommerce does not auto-charge renewals.', 'woo-lomi' );
 			echo '</p>';
 
 		} else {
@@ -568,35 +546,29 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 
 		$form_fields = array(
 			'enabled'                          => array(
-				'title'       => __( 'Enable/Disable', 'woo-lomi' ),
+				'title'       => __( 'Enable', 'woo-lomi' ),
 				'label'       => __( 'Enable lomi.', 'woo-lomi' ),
 				'type'        => 'checkbox',
-				'description' => __( 'Must be enabled for lomi. to appear at checkout (in addition to the Active toggle on the Payments list).', 'woo-lomi' ),
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'testmode'                         => array(
 				'title'       => __( 'Test mode', 'woo-lomi' ),
-				'label'       => __( 'Enable Test Mode', 'woo-lomi' ),
+				'label'       => __( 'Enable test mode', 'woo-lomi' ),
 				'type'        => 'checkbox',
-				'description' => __( 'When enabled, uses the sandbox API and test credentials below. Turn off only when you are ready for live payments.', 'woo-lomi' ),
 				'default'     => 'yes',
-				'desc_tip'    => true,
 			),
 			'credentials_section'              => array(
 				'title'       => __( 'API credentials', 'woo-lomi' ),
 				'type'        => 'title',
-				'description' => __( 'Copy your secret API key and webhook signing secret from Dashboard → Developers → API keys and Dashboard → Webhooks.', 'woo-lomi' ),
 			),
 			'test_secret_key'                  => array(
-				'title'       => __( 'Test Secret Key', 'woo-lomi' ),
+				'title'       => __( 'Test secret key', 'woo-lomi' ),
 				'type'        => 'password',
 				'class'       => 'wc-lomi-test-field',
-				'description' => __( 'Your lomi. secret API key (test).', 'woo-lomi' ),
 				'default'     => '',
 			),
 			'test_public_key'                  => array(
-				'title'       => __( 'Test Public Key', 'woo-lomi' ),
+				'title'       => __( 'Test public key', 'woo-lomi' ),
 				'type'        => 'text',
 				'class'       => 'wc-lomi-test-field wc-lomi-advanced-field',
 				'description' => __( 'Optional. Not required for hosted checkout.', 'woo-lomi' ),
@@ -607,18 +579,18 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 				'title'       => __( 'Test webhook secret', 'woo-lomi' ),
 				'type'        => 'password',
 				'class'       => 'wc-lomi-test-field',
-				'description' => __( 'Secret for verifying webhook signatures (test). Must match the secret configured on your lomi. webhook endpoint.', 'woo-lomi' ),
+				'description' => __( 'Must match the signing secret of the webhook endpoint in your lomi. dashboard.', 'woo-lomi' ),
+				'desc_tip'    => true,
 				'default'     => '',
 			),
 			'live_secret_key'                  => array(
-				'title'       => __( 'Live Secret Key', 'woo-lomi' ),
+				'title'       => __( 'Live secret key', 'woo-lomi' ),
 				'type'        => 'password',
 				'class'       => 'wc-lomi-live-field',
-				'description' => __( 'Your lomi. secret API key (live).', 'woo-lomi' ),
 				'default'     => '',
 			),
 			'live_public_key'                  => array(
-				'title'       => __( 'Live Public Key', 'woo-lomi' ),
+				'title'       => __( 'Live public key', 'woo-lomi' ),
 				'type'        => 'text',
 				'class'       => 'wc-lomi-live-field wc-lomi-advanced-field',
 				'description' => __( 'Optional. Not required for hosted checkout.', 'woo-lomi' ),
@@ -629,13 +601,13 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 				'title'       => __( 'Live webhook secret', 'woo-lomi' ),
 				'type'        => 'password',
 				'class'       => 'wc-lomi-live-field',
-				'description' => __( 'Secret for verifying webhook signatures (live).', 'woo-lomi' ),
+				'description' => __( 'Must match the signing secret of the webhook endpoint in your lomi. dashboard.', 'woo-lomi' ),
+				'desc_tip'    => true,
 				'default'     => '',
 			),
 			'checkout_section'                 => array(
 				'title'       => __( 'Checkout display', 'woo-lomi' ),
 				'type'        => 'title',
-				'description' => __( 'Optional labels shown to customers at checkout.', 'woo-lomi' ),
 			),
 			'title'                            => array(
 				'title'       => __( 'Title', 'woo-lomi' ),
@@ -654,96 +626,77 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			'advanced_section'                 => array(
 				'title'       => __( 'Advanced', 'woo-lomi' ),
 				'type'        => 'title',
-				'description' => __( 'Optional settings — most stores can leave these hidden.', 'woo-lomi' ),
+				'class'       => 'wc-lomi-advanced-field',
 			),
 			'autocomplete_order'               => array(
-				'title'       => __( 'Autocomplete Order After Payment', 'woo-lomi' ),
-				'label'       => __( 'Autocomplete Order', 'woo-lomi' ),
+				'title'       => __( 'Autocomplete order after payment', 'woo-lomi' ),
+				'label'       => __( 'Mark the order as complete after payment', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-advanced-field wc-lomi-autocomplete-order',
-				'description' => __( 'If enabled, the order will be marked as complete after successful payment', 'woo-lomi' ),
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'remove_cancel_order_button'       => array(
-				'title'       => __( 'Remove Cancel Order & Restore Cart Button', 'woo-lomi' ),
-				'label'       => __( 'Remove the cancel order & restore cart button on the pay for order page', 'woo-lomi' ),
+				'title'       => __( 'Cancel order button', 'woo-lomi' ),
+				'label'       => __( 'Hide the cancel order and restore cart button on the pay for order page', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-advanced-field',
-				'description' => '',
 				'default'     => 'no',
 			),
 			'custom_metadata'                  => array(
-				'title'       => __( 'Custom Metadata', 'woo-lomi' ),
-				'label'       => __( 'Enable Custom Metadata', 'woo-lomi' ),
+				'title'       => __( 'Order details', 'woo-lomi' ),
+				'label'       => __( 'Send order details to lomi.', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-metadata wc-lomi-advanced-field',
-				'description' => __( 'If enabled, you will be able to send more information about the order to lomi.', 'woo-lomi' ),
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_order_id'                    => array(
 				'title'       => __( 'Order ID', 'woo-lomi' ),
-				'label'       => __( 'Send Order ID', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-order-id wc-lomi-advanced-field',
-				'description' => __( 'If checked, the Order ID will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_name'                        => array(
-				'title'       => __( 'Customer Name', 'woo-lomi' ),
-				'label'       => __( 'Send Customer Name', 'woo-lomi' ),
+				'title'       => __( 'Customer name', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-name wc-lomi-advanced-field',
-				'description' => __( 'If checked, the customer full name will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_email'                       => array(
-				'title'       => __( 'Customer Email', 'woo-lomi' ),
-				'label'       => __( 'Send Customer Email', 'woo-lomi' ),
+				'title'       => __( 'Customer email', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-email wc-lomi-advanced-field',
-				'description' => __( 'If checked, the customer email address will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_phone'                       => array(
-				'title'       => __( 'Customer Phone', 'woo-lomi' ),
-				'label'       => __( 'Send Customer Phone', 'woo-lomi' ),
+				'title'       => __( 'Customer phone', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-phone wc-lomi-advanced-field',
-				'description' => __( 'If checked, the customer phone will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_billing_address'             => array(
-				'title'       => __( 'Order Billing Address', 'woo-lomi' ),
-				'label'       => __( 'Send Order Billing Address', 'woo-lomi' ),
+				'title'       => __( 'Billing address', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-billing-address wc-lomi-advanced-field',
-				'description' => __( 'If checked, the order billing address will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_shipping_address'            => array(
-				'title'       => __( 'Order Shipping Address', 'woo-lomi' ),
-				'label'       => __( 'Send Order Shipping Address', 'woo-lomi' ),
+				'title'       => __( 'Shipping address', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-shipping-address wc-lomi-advanced-field',
-				'description' => __( 'If checked, the order shipping address will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 			'meta_products'                    => array(
-				'title'       => __( 'Product(s) Purchased', 'woo-lomi' ),
-				'label'       => __( 'Send Product(s) Purchased', 'woo-lomi' ),
+				'title'       => __( 'Products purchased', 'woo-lomi' ),
 				'type'        => 'checkbox',
 				'class'       => 'wc-lomi-meta-products wc-lomi-advanced-field',
-				'description' => __( 'If checked, the product(s) purchased will be sent to lomi.', 'woo-lomi' ),
+				'label'       => '&nbsp;',
 				'default'     => 'no',
-				'desc_tip'    => true,
 			),
 		);
 
@@ -958,7 +911,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 		$lomi_admin_params = array(
 			'plugin_url'      => WC_LOMI_URL,
 			'copy_success'    => __( 'Copied!', 'woo-lomi' ),
-			'copy_failed'     => __( 'Could not copy — select the URL and press Ctrl+C (or Cmd+C).', 'woo-lomi' ),
+			'copy_failed'     => __( 'Could not copy. Select the URL and copy it manually.', 'woo-lomi' ),
 			'show_advanced'   => __( 'Show advanced settings', 'woo-lomi' ),
 			'hide_advanced'   => __( 'Hide advanced settings', 'woo-lomi' ),
 		);
@@ -1226,10 +1179,11 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	protected function render_webhook_setup_box() {
 		$url = $this->get_webhook_listener_url();
 		?>
-		<div class="wc-lomi-webhook-setup" style="max-width:720px;margin:1em 0;">
-			<p><strong><?php esc_html_e( 'Webhook URL (copy into Dashboard → Webhooks)', 'woo-lomi' ); ?></strong></p>
+		<div class="wc-lomi-webhook-setup" style="margin:1em 0;">
+			<p><label for="wc-lomi-webhook-url"><strong><?php esc_html_e( 'Webhook URL', 'woo-lomi' ); ?></strong></label></p>
 			<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
 				<input
+					id="wc-lomi-webhook-url"
 					type="text"
 					readonly
 					class="wc-lomi-webhook-url-input large-text code"
@@ -1247,7 +1201,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			<p class="description">
 				<?php
 				printf(
-					wp_kses_post( __( 'Use the same signing secret as below. Enable <code>PAYMENT_SUCCEEDED</code> and <code>REFUND_COMPLETED</code> in your <a href="%1$s" target="_blank" rel="noopener noreferrer">lomi. dashboard</a>.', 'woo-lomi' ) ),
+					wp_kses_post( __( 'Add this URL in your <a href="%1$s" target="_blank" rel="noopener noreferrer">lomi. dashboard</a> with the <code>PAYMENT_SUCCEEDED</code> and <code>REFUND_COMPLETED</code> events.', 'woo-lomi' ) ),
 					'https://dashboard.lomi.africa/#/settings/developers?tab=webhooks'
 				);
 				?>
@@ -1286,7 +1240,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			case 401:
 				return sprintf(
 					/* translators: 1: test or live, 2: optional reference id */
-					__( 'Invalid secret API key for %1$s mode. Copy the key from Dashboard → Developers → API keys and ensure test mode matches your keys.%2$s', 'woo-lomi' ),
+					__( 'Invalid secret API key for %1$s mode. Copy the key from the API keys page in your lomi. dashboard and make sure test mode matches your keys.%2$s', 'woo-lomi' ),
 					$mode_label,
 					$reference
 				);
@@ -1299,7 +1253,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			case 404:
 				return sprintf(
 					/* translators: %s: optional reference id */
-					__( 'lomi. could not find this resource. Confirm test/live mode matches the keys in your dashboard.%s', 'woo-lomi' ),
+					__( 'lomi. could not find this resource. Make sure test mode matches the keys in your dashboard.%s', 'woo-lomi' ),
 					$reference
 				);
 			case 422:
@@ -1445,75 +1399,55 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Setup health checks for the gateway settings screen.
+	 * Setup checks that need the merchant's attention, keyed for the settings screen.
 	 *
-	 * @return array<string, array{label:string,status:string,message:string}>
+	 * @return array<int, array{label:string,status:string,message:string}>
 	 */
 	protected function get_setup_health_checks() {
 		$checks = array();
 
-		$active_secret = $this->get_active_secret_key();
+		$active_secret  = $this->get_active_secret_key();
 		$active_webhook = $this->get_active_webhook_secret();
 
-		$checks['enabled'] = array(
-			'label'   => __( 'Checkout enabled', 'woo-lomi' ),
-			'status'  => 'yes' === $this->get_option( 'enabled' ) ? 'ok' : 'error',
-			'message' => 'yes' === $this->get_option( 'enabled' )
-				? __( 'Enabled', 'woo-lomi' )
-				: __( 'Disabled — check “Enable lomi.” below to show at checkout.', 'woo-lomi' ),
-		);
+		if ( 'yes' !== $this->get_option( 'enabled' ) ) {
+			$checks[] = array(
+				'label'   => __( 'Checkout', 'woo-lomi' ),
+				'status'  => 'error',
+				'message' => __( 'Disabled. Check "Enable lomi." below to show it at checkout.', 'woo-lomi' ),
+			);
+		}
 
-		$checks['secret_key'] = array(
-			'label'   => __( 'API secret key', 'woo-lomi' ),
-			'status'  => $active_secret ? 'ok' : 'error',
-			'message' => $active_secret ? __( 'Configured', 'woo-lomi' ) : __( 'Missing — add your test or live secret key below.', 'woo-lomi' ),
-		);
-
-		$checks['currency'] = array(
-			'label'   => __( 'Store currency', 'woo-lomi' ),
-			'status'  => $this->is_valid_for_use() ? 'ok' : 'error',
-			'message' => $this->is_valid_for_use()
-				? strtoupper( get_woocommerce_currency() )
-				: __( 'Must be XOF, USD, EUR, GBP, CAD, XAF, GHS, KES, MAD, or ZAR.', 'woo-lomi' ),
-		);
-
-		$checks['webhook_secret'] = array(
-			'label'   => __( 'Webhook signing secret', 'woo-lomi' ),
-			'status'  => $active_webhook ? 'ok' : 'warning',
-			'message' => $active_webhook ? __( 'Configured', 'woo-lomi' ) : __( 'Recommended — required to verify PAYMENT_SUCCEEDED webhooks.', 'woo-lomi' ),
-		);
-
-		$checks['webhook_url'] = array(
-			'label'   => __( 'Webhook URL', 'woo-lomi' ),
-			'status'  => 'ok',
-			'message' => __( 'Copy the URL above into Dashboard → Webhooks.', 'woo-lomi' ),
-		);
-
-		$checks['webhook_events'] = array(
-			'label'   => __( 'Webhook events', 'woo-lomi' ),
-			'status'  => 'info',
-			'message' => __( 'Checklist: enable PAYMENT_SUCCEEDED and REFUND_COMPLETED in the dashboard (WooCommerce cannot verify this automatically).', 'woo-lomi' ),
-		);
-
-		$checks['https'] = array(
-			'label'   => __( 'HTTPS', 'woo-lomi' ),
-			'status'  => is_ssl() ? 'ok' : 'warning',
-			'message' => is_ssl() ? __( 'Enabled', 'woo-lomi' ) : __( 'Not detected — use HTTPS in production.', 'woo-lomi' ),
-		);
-
-		$checks['test_mode'] = array(
-			'label'   => __( 'Test mode', 'woo-lomi' ),
-			'status'  => $this->testmode ? 'warning' : 'ok',
-			'message' => $this->testmode ? __( 'Sandbox API active', 'woo-lomi' ) : __( 'Live API active', 'woo-lomi' ),
-		);
-
-		if ( $active_secret ) {
+		if ( ! $active_secret ) {
+			$checks[] = array(
+				'label'   => __( 'API secret key', 'woo-lomi' ),
+				'status'  => 'error',
+				'message' => __( 'Missing. Add your test or live secret key below.', 'woo-lomi' ),
+			);
+		} else {
 			$this->refresh_credentials_from_settings();
 			$connection = $this->test_lomi_api_connection();
-			$checks['api_connection'] = array(
-				'label'   => __( 'API connection', 'woo-lomi' ),
-				'status'  => is_wp_error( $connection ) ? 'error' : 'ok',
-				'message' => is_wp_error( $connection ) ? $connection->get_error_message() : __( 'GET /me succeeded', 'woo-lomi' ),
+			if ( is_wp_error( $connection ) ) {
+				$checks[] = array(
+					'label'   => __( 'API connection', 'woo-lomi' ),
+					'status'  => 'error',
+					'message' => $connection->get_error_message(),
+				);
+			}
+		}
+
+		if ( ! $active_webhook ) {
+			$checks[] = array(
+				'label'   => __( 'Webhook signing secret', 'woo-lomi' ),
+				'status'  => 'warning',
+				'message' => __( 'Missing. Required to verify payment webhooks.', 'woo-lomi' ),
+			);
+		}
+
+		if ( ! is_ssl() ) {
+			$checks[] = array(
+				'label'   => __( 'HTTPS', 'woo-lomi' ),
+				'status'  => 'warning',
+				'message' => __( 'Not detected. Use HTTPS in production.', 'woo-lomi' ),
 			);
 		}
 
@@ -1521,28 +1455,21 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Render setup health table on gateway settings.
+	 * Render the setup issues that need attention. Hidden when setup is complete.
 	 */
 	protected function render_setup_health_panel() {
 		$checks = $this->get_setup_health_checks();
-		echo '<h3>' . esc_html__( 'Setup health', 'woo-lomi' ) . '</h3>';
-		echo '<table class="widefat striped" style="max-width:720px;margin-bottom:1.5em;">';
-		echo '<thead><tr><th>' . esc_html__( 'Check', 'woo-lomi' ) . '</th><th>' . esc_html__( 'Status', 'woo-lomi' ) . '</th><th>' . esc_html__( 'Details', 'woo-lomi' ) . '</th></tr></thead><tbody>';
+		if ( empty( $checks ) ) {
+			return;
+		}
+
+		echo '<h3>' . esc_html__( 'Setup', 'woo-lomi' ) . '</h3>';
+		echo '<table class="widefat" style="margin-bottom:1.5em;"><tbody>';
 		foreach ( $checks as $check ) {
-			$status_label = __( 'OK', 'woo-lomi' );
-			$row_style    = '';
-			if ( 'error' === $check['status'] ) {
-				$status_label = __( 'Action required', 'woo-lomi' );
-			} elseif ( 'warning' === $check['status'] ) {
-				$status_label = __( 'Warning', 'woo-lomi' );
-			} elseif ( 'info' === $check['status'] ) {
-				$status_label = __( 'Checklist', 'woo-lomi' );
-				$row_style    = ' style="background:#f0f6fc;"';
-			}
-			echo '<tr' . $row_style . '>';
-			echo '<td>' . esc_html( $check['label'] ) . '</td>';
-			echo '<td>' . esc_html( $status_label ) . '</td>';
-			echo '<td>' . esc_html( $check['message'] ) . '</td>';
+			$color = 'error' === $check['status'] ? '#b32d2e' : '#996800';
+			echo '<tr>';
+			echo '<td style="width:220px;">' . esc_html( $check['label'] ) . '</td>';
+			echo '<td style="color:' . esc_attr( $color ) . ';">' . esc_html( $check['message'] ) . '</td>';
 			echo '</tr>';
 		}
 		echo '</tbody></table>';
@@ -2291,7 +2218,6 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 			echo '<p class="woocommerce-error">' . esc_html( $session->get_error_message() ) . '</p>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'Thank you for your order. Pay securely with lomi. using the button below.', 'woo-lomi' ) . '</p>';
 		echo '<p><a class="button button-alt" href="' . esc_url( $session['checkout_url'] ) . '">' . esc_html__( 'Pay with lomi.', 'woo-lomi' ) . '</a></p>';
 		if ( ! $this->remove_cancel_order_button ) {
 			echo '<p><a class="button cancel" href="' . esc_url( $order->get_cancel_order_url() ) . '">' . esc_html__( 'Cancel order & restore cart', 'woo-lomi' ) . '</a></p>';
@@ -2346,7 +2272,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 		);
 		$this->clear_lomi_pending_checkout_session();
 		wc_add_notice(
-			__( 'Payment was cancelled. Your cart has been restored — you can place your order again.', 'woo-lomi' ),
+			__( 'Payment was cancelled. Your cart has been restored, so you can place your order again.', 'woo-lomi' ),
 			'notice'
 		);
 		wp_safe_redirect( wc_get_checkout_url() );
@@ -2378,7 +2304,7 @@ class WC_Gateway_Lomi extends WC_Payment_Gateway {
 
 		if ( $abandoned ) {
 			wc_add_notice(
-				__( 'Payment was cancelled. Your cart has been restored — you can place your order again.', 'woo-lomi' ),
+				__( 'Payment was cancelled. Your cart has been restored, so you can place your order again.', 'woo-lomi' ),
 				'notice'
 			);
 		}
